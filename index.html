@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>All Tools Dobleng</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="loading-screen" class="overlay glass-overlay active">
+        <h1 class="logo-text fade-pulse">NexaDobleng</h1>
+        <div class="loading-bar-container">
+            <div id="loading-bar" class="loading-bar"></div>
+        </div>
+    </div>
+
+    <div id="maintenance-screen" class="overlay glass-overlay hidden">
+        <i class="fas fa-lock lock-icon"></i>
+        <h2>Website Sedang Ditutup</h2>
+        <p>Silakan kembali beberapa saat lagi.</p>
+        <p id="maintenance-time-text" class="highlight-text"></p>
+        <div class="spinner"></div>
+    </div>
+
+    <div class="bg-shape circle-1"></div>
+    <div class="bg-shape circle-2"></div>
+
+    <header class="glass-header">
+        <button id="btn-sidebar-toggle" class="btn-icon ripple"><i class="fas fa-bars"></i></button>
+        <h2 class="header-title">Dobleng Tools</h2>
+        <button class="btn-icon ripple"><i class="fas fa-user-tie"></i></button>
+    </header>
+
+    <aside id="sidebar" class="glass-sidebar">
+        <div class="sidebar-header">
+            <h3>Menu Dobleng</h3>
+            <button id="btn-sidebar-close" class="btn-icon ripple"><i class="fas fa-times"></i></button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-link ripple" data-target="view-home"><i class="fas fa-home"></i> Beranda</a>
+            <a href="#" class="nav-link ripple" data-target="view-all-tools"><i class="fas fa-toolbox"></i> Semua Tools</a>
+            <a href="#" class="nav-link ripple" data-target="view-cara"><i class="fas fa-book-open"></i> Cara Menggunakan</a>
+            <a href="#" class="nav-link ripple" data-target="view-tentang"><i class="fas fa-code"></i> Tentang Developer</a>
+            <a href="#" class="nav-link ripple" data-target="view-admin-login"><i class="fas fa-user-shield"></i> Panel Admin</a>
+        </nav>
+    </aside>
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <main id="main-content" class="page-container">
+
+        <section id="view-home" class="view-section active">
+            <div class="banner-container glass-card">
+                <video id="banner-video" autoplay muted loop playsinline>
+                    <source src="https://j.top4top.io/m_38388sh0t0.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <h3 class="section-title">Tools Unggulan</h3>
+            
+            <div class="tools-grid" id="main-tools-grid">
+                </div>
+
+            <div class="tools-grid hidden slide-down" id="extended-tools-grid">
+                </div>
+        </section>
+
+        <section id="view-tool" class="view-section hidden">
+            <button class="btn-back ripple" onclick="app.navigate('view-home')"><i class="fas fa-arrow-left"></i> Kembali</button>
+            <div class="glass-card tool-execution-card">
+                <div class="tool-header">
+                    <i id="tool-active-icon" class="fas fa-tools"></i>
+                    <h2 id="tool-active-title">Nama Tool</h2>
+                </div>
+                <p id="tool-active-desc" class="tool-desc">Deskripsi tool</p>
+                
+                <form id="tool-form" class="tool-form">
+                    <div id="tool-inputs" class="input-group">
+                        </div>
+                    <button type="submit" class="btn-primary ripple" id="btn-generate">Generate Hasil <i class="fas fa-magic"></i></button>
+                </form>
+
+                <div id="tool-loading" class="tool-loading hidden">
+                    <div class="spinner"></div>
+                    <p>Memproses data...</p>
+                </div>
+
+                <div id="tool-result" class="tool-result hidden slide-up">
+                    <h3>Hasil:</h3>
+                    <div id="result-content" class="result-box glass-panel"></div>
+                    <div class="result-actions">
+                        <button id="btn-download" class="btn-secondary ripple hidden"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-all-tools" class="view-section hidden">
+            <h3 class="section-title">Semua Tools</h3>
+            <div class="tools-grid" id="all-tools-grid-full"></div>
+        </section>
+
+        <section id="view-cara" class="view-section hidden">
+            <h3 class="section-title">Cara Menggunakan</h3>
+            <div class="glass-card text-content">
+                <h4><i class="fas fa-info-circle"></i> Panduan Umum</h4>
+                <ol>
+                    <li>Pilih tool yang ingin digunakan dari halaman Beranda.</li>
+                    <li>Isi semua formulir yang disediakan.</li>
+                    <li>Untuk tool yang butuh file, pastikan formatnya sesuai.</li>
+                    <li>Tekan tombol "Generate Hasil" dan tunggu loading selesai.</li>
+                    <li>Hasil akan muncul di bawah tombol.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="view-tentang" class="view-section hidden">
+            <div class="dev-card glass-card">
+                <i class="fas fa-laptop-code dev-icon"></i>
+                <h3>faisdobleng</h3>
+                <p>Developer of All Tools Dobleng</p>
+                <div class="glass-panel text-sm">Versi 1.0 - Clean & Modern UI</div>
+            </div>
+        </section>
+
+        <section id="view-admin-login" class="view-section hidden">
+            <div class="glass-card form-card">
+                <h3><i class="fas fa-user-lock"></i> Akses Admin</h3>
+                <div class="input-group">
+                    <label>Masukkan PIN</label>
+                    <input type="password" id="admin-pin" class="glass-input" placeholder="******">
+                </div>
+                <button id="btn-login-admin" class="btn-primary ripple">Masuk <i class="fas fa-sign-in-alt"></i></button>
+                <p id="admin-error" class="error-text hidden">PIN Salah!</p>
+            </div>
+        </section>
+
+        <section id="view-admin-dashboard" class="view-section hidden">
+            <h3 class="section-title">Panel Kontrol Utama</h3>
+            <div class="glass-card">
+                <div class="status-panel">
+                    <h4>Status Website: <span id="web-status-badge" class="badge">Aktif</span></h4>
+                </div>
+                <hr class="glass-hr">
+                <div class="admin-controls">
+                    <button id="btn-web-on" class="btn-success ripple"><i class="fas fa-play"></i> Hidupkan Website</button>
+                    
+                    <div class="input-group mt-3">
+                        <label>Waktu Dibuka Kembali (Opsional)</label>
+                        <input type="text" id="maintenance-time-input" class="glass-input" placeholder="Contoh: 18:00 WIB atau Besok Pagi">
+                    </div>
+                    <button id="btn-web-off" class="btn-danger ripple"><i class="fas fa-power-off"></i> Matikan Website</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="glass-footer">
+        <p>Developer faisdobleng | Versi 1.0</p>
+        <p>All Tools Dobleng &copy; <span id="year"></span></p>
+    </footer>
+
+    <nav class="bottom-nav glass-panel">
+        <a href="#" class="bottom-nav-item active ripple" data-target="view-home">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="bottom-nav-item ripple">
+            <i class="fas fa-history"></i>
+            <span>Story</span>
+        </a>
+        <a href="#" class="bottom-nav-item ripple" data-target="view-all-tools">
+            <i class="fas fa-folder-open"></i>
+            <span>Hasil</span>
+        </a>
+        <a href="#" class="bottom-nav-item ripple">
+            <i class="fas fa-cog"></i>
+            <span>Pengaturan</span>
+        </a>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
